@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>covette — guilt-free shopping</title>
+<link rel="icon" type="image/png" href="favicon.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAF9;
+    --ink: #111111;
+    --muted: #aaaaaa;
+    --faint: #bbbbbb;
+    --card: #ffffff;
+    --pill: #F0EFED;
+    --border: #F0EFED;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ───────────────────────── NAV ───────────────────────── */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 6vw;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .nav-wordmark {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 5px;
+    text-transform: lowercase;
+    color: var(--ink);
+  }
+
+  .nav-pill {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--pill);
+    padding: 8px 16px;
+    border-radius: 20px;
+  }
+
+  /* ───────────────────────── HERO ───────────────────────── */
+  .hero {
+    text-align: center;
+    padding: 8vh 6vw 6vh;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+    animation-delay: 0.1s;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink);
+    margin-right: 10px;
+    vertical-align: middle;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .hero h1 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 200;
+    font-size: clamp(48px, 11vw, 110px);
+    letter-spacing: clamp(8px, 2vw, 20px);
+    text-transform: lowercase;
+    line-height: 1;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards;
+    animation-delay: 0.25s;
+  }
+
+  .hero-sub {
+    margin-top: 28px;
+    font-size: clamp(15px, 2vw, 18px);
+    font-weight: 400;
+    color: #777;
+    line-height: 1.7;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards;
+    animation-delay: 0.45s;
+  }
+
+  .hero-sub strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .coming-soon-badge {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 14px 32px;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards;
+    animation-delay: 0.6s;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  /* ───────────────────────── MOCKUP SHOWCASE ───────────────────────── */
+  .showcase {
+    padding: 4vh 6vw 10vh;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .showcase-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .phone-frame {
+    width: 240px;
+    aspect-ratio: 9 / 19.5;
+    border-radius: 32px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phone-frame.center {
+    width: 280px;
+    transform: translateY(0);
+    z-index: 2;
+  }
+
+  .phone-frame.side {
+    transform: translateY(28px) scale(0.94);
+    opacity: 0.6;
+  }
+
+  .phone-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--faint);
+    text-align: center;
+    padding: 24px;
+  }
+
+  .phone-placeholder .icon {
+    width: 36px;
+    height: 36px;
+    border: 1.5px dashed #ddd;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #ccc;
+  }
+
+  .phone-placeholder .label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .phone-placeholder .sub {
+    font-size: 10px;
+    color: #ddd;
+    letter-spacing: 0.5px;
+  }
+
+  /* ───────────────────────── FEATURES ───────────────────────── */
+  .features {
+    padding: 6vh 6vw 12vh;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-top: 1px solid var(--border);
+  }
+
+  .features-title {
+    text-align: center;
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    font-size: clamp(22px, 4vw, 32px);
+    letter-spacing: 4px;
+    text-transform: lowercase;
+    color: var(--ink);
+    margin: 6vh 0 6vh;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .feature-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 32px 24px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+    text-align: left;
+  }
+
+  .feature-card .ficon {
+    width: 38px;
+    height: 38px;
+    border-radius: 19px;
+    background: var(--pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    font-size: 16px;
+  }
+
+  .feature-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: 0.2px;
+  }
+
+  .feature-card p {
+    font-size: 13px;
+    color: #999;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 720px) {
+    .feature-grid {
+      grid-template-columns: 1fr;
+    }
+    .phone-frame.side {
+      display: none;
+    }
+    .phone-frame.center {
+      width: 240px;
+    }
+  }
+
+  /* ───────────────────────── FOOTER ───────────────────────── */
+  footer {
+    text-align: center;
+    padding: 8vh 6vw 6vh;
+    border-top: 1px solid var(--border);
+  }
+
+  footer .foot-word {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    letter-spacing: 5px;
+    text-transform: lowercase;
+    color: #ccc;
+    margin-bottom: 12px;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--faint);
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">
+      <img src="icon.png" alt="Covette logo" />
+      <span class="nav-wordmark">covette</span>
+    </div>
+    <div class="nav-pill">Coming Soon to App Store</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">Launching on iOS</div>
+    <h1>covette</h1>
+    <p class="hero-sub">
+      The home for <strong>guilt-free shopping</strong>. Browse, save,
+      and dream — without spending a thing. When you're ready for the real thing,
+      we'll point you the right way.
+    </p>
+    <div class="coming-soon-badge">Coming Soon</div>
+  </section>
+
+  <!-- MOCKUP SHOWCASE -->
+  <section class="showcase">
+    <div class="showcase-row">
+      <div class="phone-frame side">
+        <div class="phone-placeholder">
+          
+          <div class="label">Mockup 1</div>
+          
+        </div>
+      </div>
+      <div class="phone-frame center">
+        <div class="phone-placeholder">
+          
+          <div class="label">Mockup 2</div>
+          
+        </div>
+      </div>
+      <div class="phone-frame side">
+        <div class="phone-placeholder">
+          
+          <div class="label">Mockup 3</div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <h2 class="features-title">why covette</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <ion-icon name="bag-handle-outline"></ion-icon>
+        <h3>Browse without limits</h3>
+        <p>Add anything to your cart. Build outfits. Fill your wishlist. None of it costs a thing.</p>
+      </div>
+      <div class="feature-card">
+        <ion-icon name="lock-closed-outline"></ion-icon>
+        <h3>No account. No tracking.</h3>
+        <p>Open the app and start browsing immediately. Nothing to sign up for, nothing to remember.</p>
+      </div>
+      <div class="feature-card">
+        <ion-icon name="star-outline"></ion-icon>
+        <h3>Real items, real links</h3>
+        <p>Every piece is from a real store. If you fall in love, we'll take you straight to checkout.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-word">covette</div>
+    <p>© 2026 covette · guilt-free shopping</p>
+  </footer>
+
+
+
+
+  <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+
+</body>
+</html>
